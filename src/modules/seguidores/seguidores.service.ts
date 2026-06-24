@@ -42,7 +42,6 @@ export class SeguidoresService {
     };
   }
 
-  // 👈 Nombres en minúscula inicial para acoplarse al controlador
   async getSiguiendo(usuarioId: string): Promise<Seguidor[]> {
     return await this.seguidorModel.find({ seguidor: usuarioId }).populate('seguido').exec();
   }
