@@ -1,57 +1,58 @@
-import { ApiTags } from '@nestjs/swagger';
-import { UsuariosService } from './usuarios.service';
-import { Controller, Post, Body, Get, Param, Put, Delete, Search,Query } from '@nestjs/common';
-import { CreateUserDto } from './dto/create.user.dto';
-import { SearchUserDto } from './dto/search-user.dto';
-import { UpdateUserDto } from './dto/update-user-dto';
+import { Body, Controller, Post, Param, Get, Put, Delete, Query } from "@nestjs/common";
+import { ApiTags } from "@nestjs/swagger"
+import { UsuariosService } from "./usuarios.service";
+import { CreateUserDto } from "./dto/create.user.dto";
+import { SearchUserDto } from "./dto/search-user.dto";
 
 @ApiTags('Usuarios')
-@Controller('usuarios')
+@Controller('Usuarios')
 
-export class UsuariosController {
-    constructor(
-        private readonly Service:
-            UsuariosService
-    ) { }
+export class UsuariosController{
+  constructor(
+    private readonly service:
+    UsuariosService,
+  ){}
 
-    @Post()
-    create(
-        @Body() dto: CreateUserDto
-    ) {
-        return this.Service.create(dto);
-    }
+  @Post()
+  create(
+    @Body()
+    dto:CreateUserDto
+  ){
+    return this.service.create(dto);
+  }
 
-    @Get()
-    findAll(
-        @Query()
-        Search: SearchUserDto
-    ) {
-        return this.Service.findAll(Search);
-    }
+  @Get()
+  findAll(
+    @Query()
+    search:SearchUserDto
+  ){
+    return this.service.findAll(search);
+  }
 
-    @Get(':id')
-    findOne(
-        @Param('id') id: string
-    ) {
-        return this.Service.findOne(id);
-    }
-
-    @Put(':id')
+  @Get(':id')
+  findOne(
+    @Param('id')
+    id:string
+  ){
+    return this.service.findOne(id);
+  }
+  
+  @Put(':id')
   Update(
     @Param('id')
     id:string,
     @Body() 
     dto: CreateUserDto
   ){
-    return this.Service.update(id, dto);
+    return this.service.update(id, dto);
   }
 
-    @Delete(':id')
-    remove(
-        @Param('id') id: string
-    ) {
-        return this.Service.remove(id);
-    }
-    
+  @Delete(':id')
+  remove(
+    @Param('id')
+    id:string
+  ){
+    return this.service.remove(id);
+  }
 
 }
