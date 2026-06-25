@@ -1,25 +1,41 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config'; // 👈 Importamos ConfigService
 import { MongooseModule } from '@nestjs/mongoose';
 import { RolesModule } from './modules/roles/roles.module';
 import { UsuariosModule } from './modules/usuarios/usuarios.module';
+import { PublicacionesModule } from './modules/publicaciones/publicaciones.module';
+import { ComentariosModule } from './modules/comentarios/comentarios.module';
+import { ReaccionesModule } from './modules/reacciones/reacciones.module';
+import { SeguidoresModule } from './modules/seguidores/seguidores.module';
 
 @Module({
   imports: [
-    // 1. Módulos de Configuración e Infraestructura
+    
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    MongooseModule.forRoot(process.env.MONGODB_URI as string),
 
-    // 2. Módulos de la Aplicación (Tu lógica de negocio)
+    
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        uri: configService.get<string>('MONGODB_URI'),
+      }),
+    }),
+
+    
     RolesModule,
     UsuariosModule,
+    SeguidoresModule,
+    PublicacionesModule,
+    ComentariosModule,
+    ReaccionesModule
+    
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
-
