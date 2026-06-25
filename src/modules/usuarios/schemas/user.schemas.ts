@@ -25,7 +25,7 @@ export class User {
 
   @Prop({
     type: Types.ObjectId,
-    ref: 'Role', // 💡 Asegúrate de que coincida con el nombre que le diste al esquema de roles
+    ref: 'Roles', 
   })
   rol_id!: Types.ObjectId;
 

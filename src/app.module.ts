@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config'; // 👈 Importamos ConfigService
 import { MongooseModule } from '@nestjs/mongoose';
 import { RolesModule } from './modules/roles/roles.module';
 import { UsuariosModule } from './modules/usuarios/usuarios.module';
@@ -10,19 +10,29 @@ import { ComentariosModule } from './modules/comentarios/comentarios.module';
 import { ReaccionesModule } from './modules/reacciones/reacciones.module';
 import { SeguidoresModule } from './modules/seguidores/seguidores.module';
 
-
 @Module({
   imports: [
+    
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+
+    
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        uri: configService.get<string>('MONGODB_URI'),
+      }),
+    }),
+
+    
     RolesModule,
     UsuariosModule,
+    SeguidoresModule,
     PublicacionesModule,
     ComentariosModule,
-    ReaccionesModule,
-    SeguidoresModule,
-    MongooseModule.forRoot(process.env.MONGO_URI as string)
+    ReaccionesModule
     
   ],
   controllers: [AppController],
